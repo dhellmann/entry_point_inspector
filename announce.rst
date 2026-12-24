@@ -21,46 +21,28 @@ Examples
   +--------------------------+
   | Name                     |
   +--------------------------+
-  | cliff.formatter.list     |
-  | cliff.formatter.show     |
   | console_scripts          |
   | distutils.commands       |
   | distutils.setup_keywords |
   | egg_info.writers         |
-  | epi.commands             |
   | setuptools.file_finders  |
   | setuptools.installation  |
   +--------------------------+
 
-  $ epi group show epi.commands
+  $ epi group show console_scripts
   +------------+-----------------------------+----------------+---------------------------+-------+
   | Name       | Module                      | Member         | Distribution              | Error |
   +------------+-----------------------------+----------------+---------------------------+-------+
-  | group_list | entry_point_inspector.group | GroupList      | entry-point-inspector 0.1 |       |
-  | group_show | entry_point_inspector.group | GroupShow      | entry-point-inspector 0.1 |       |
-  | ep_show    | entry_point_inspector.ep    | EntryPointShow | entry-point-inspector 0.1 |       |
+  | epi        | entry_point_inspector.app  | main           | entry-point-inspector     |       |
   +------------+-----------------------------+----------------+---------------------------+-------+
 
-  $ epi -v ep show epi.commands ep_show
-  Looking for ep_show in group epi.commands
+  $ epi ep show console_scripts epi
   +--------------+--------------------------------------------------------------------+
   | Field        | Value                                                              |
   +--------------+--------------------------------------------------------------------+
-  | Module       | entry_point_inspector.ep                                           |
-  | Member       | EntryPointShow                                                     |
-  | Distribution | entry-point-inspector 0.1                                          |
-  | Path         | /Users/dhellmann/Devel/entry_point_inspector/entry_point_inspector |
-  | Error        |                                                                    |
-  +--------------+--------------------------------------------------------------------+
-
-  $ epi -v ep show epi.commands ep_show --distribution "entry-point-inspector==0.1"
-  Loading ep_show from epi.commands using distribution entry-point-inspector==0.1
-  +--------------+--------------------------------------------------------------------+
-  | Field        | Value                                                              |
-  +--------------+--------------------------------------------------------------------+
-  | Module       | entry_point_inspector.ep                                           |
-  | Member       | EntryPointShow                                                     |
-  | Distribution | entry-point-inspector 0.1                                          |
-  | Path         | /Users/dhellmann/Devel/entry_point_inspector/entry_point_inspector |
+  | Module       | entry_point_inspector                                             |
+  | Member       | app:main                                                           |
+  | Distribution | entry_point_inspector                                             |
+  | Path         | /path/to/entry_point_inspector.dist-info                            |
   | Error        |                                                                    |
   +--------------+--------------------------------------------------------------------+

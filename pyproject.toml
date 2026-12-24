@@ -10,7 +10,7 @@ readme = "README.rst"
 authors = [{ name = "Doug Hellmann", email = "doug@doughellmann.com" }]
 license = { text = "ASL 2.0" }
 requires-python = ">=3.11"
-dependencies = ["cliff", "setuptools"]
+dependencies = ["click", "setuptools"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
@@ -37,11 +37,6 @@ Homepage = "https://github.com/dhellmann/entry_point_inspector"
 
 [project.scripts]
 epi = "entry_point_inspector.app:main"
-
-[project.entry-points."epi.commands"]
-group_list = "entry_point_inspector.group:GroupList"
-group_show = "entry_point_inspector.group:GroupShow"
-ep_show = "entry_point_inspector.ep:EntryPointShow"
 
 [tool.hatch.version]
 source = "vcs"
