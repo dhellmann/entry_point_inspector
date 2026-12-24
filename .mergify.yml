@@ -1,0 +1,11 @@
+queue_rules:
+  - name: default
+    merge_method: merge
+    merge_conditions:
+      - check-success=lint
+      - check-success=package
+
+merge_protections_settings:
+  auto_merge_conditions:
+    - author = dhellmann
+    - -draft

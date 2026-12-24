@@ -76,3 +76,26 @@ See Also
 * `stevedore`_
 
 .. _stevedore: https://pypi.python.org/pypi/stevedore
+
+Development
+===========
+
+Install `uv`_, then create the development environment and install its
+dependencies with:
+
+::
+
+  $ uv sync --extra dev
+
+Run the checks with:
+
+::
+
+  $ uv run --locked ruff check entry_point_inspector
+  $ uv run --locked ruff format --check entry_point_inspector
+  $ uv run --locked pytest entry_point_inspector
+  $ uv build
+  $ uv run --locked twine check dist/*.tar.gz
+  $ uv run --locked check-python-versions --only pyproject.toml
+
+.. _uv: https://docs.astral.sh/uv/

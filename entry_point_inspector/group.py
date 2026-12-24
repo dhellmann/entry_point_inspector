@@ -1,8 +1,7 @@
 import logging
+from importlib.metadata import distributions, entry_points
 
 from cliff import lister
-
-from importlib.metadata import distributions, entry_points
 
 LOG = logging.getLogger(__name__)
 
@@ -27,7 +26,7 @@ class GroupShow(lister.Lister):
     """Shows the members of a specific group."""
 
     def get_parser(self, prog_name):
-        p = super(GroupShow, self).get_parser(prog_name)
+        p = super().get_parser(prog_name)
         p.add_argument(
             "group",
             help="the name of the group to show",
@@ -40,7 +39,7 @@ class GroupShow(lister.Lister):
         for ep in eps:
             try:
                 ep.load()
-            except Exception as err:
+            except Exception as err:  # noqa: BLE001
                 load_error = str(err)  # unicode?
             else:
                 load_error = ""

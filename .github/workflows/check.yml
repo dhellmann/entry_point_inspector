@@ -5,26 +5,51 @@ on:
   - pull_request
 
 jobs:
-  build:
+  lint:
     runs-on: ubuntu-latest
 
-    strategy:
-      fail-fast: false
-      matrix:
-        hatch-environment:
-          - test:lint
-          - test:pkglint
-
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Set up Python
-        uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: astral-sh/setup-uv@v6
 
       - name: Install dependencies
-        run: python -m pip install hatch
+        run: uv sync --extra dev --locked
 
-      - name: Run
-        run: hatch run ${{ matrix.hatch-environment }}
+      - name: Lint
+        run: uv run --locked ruff check entry_point_inspector
+
+      - name: Check formatting
+        run: uv run --locked ruff format --check entry_point_inspector
+
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --extra dev --locked
+
+      - name: Build distributions
+        run: uv build
+
+      - name: Check distributions
+        run: uv run --locked twine check dist/*.tar.gz
+
+      - name: Check Python versions
+        run: uv run --locked check-python-versions --only pyproject.toml
