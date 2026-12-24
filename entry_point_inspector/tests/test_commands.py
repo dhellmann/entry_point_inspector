@@ -1,10 +1,14 @@
+import logging
+import sys
 from types import SimpleNamespace
 
+import pytest
 from click.testing import CliRunner
 
+from entry_point_inspector import app as app_module
 from entry_point_inspector import ep as ep_module
 from entry_point_inspector import group as group_module
-from entry_point_inspector.app import cli
+from entry_point_inspector.app import cli, main
 
 
 class FakeEntryPoint:
@@ -43,6 +47,38 @@ def test_root_help_lists_commands():
     assert "group" in result.output
 
 
+def test_root_verbose_enables_debug_logging(monkeypatch):
+    levels = []
+    monkeypatch.setattr(
+        app_module.logging,
+        "basicConfig",
+        lambda **kwargs: levels.append(kwargs["level"]),
+    )
+
+    result = CliRunner().invoke(cli, ["-v", "group", "list"])
+
+    assert result.exit_code == 0
+    assert levels == [logging.DEBUG]
+
+
+def test_main_uses_provided_argv(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--help"])
+
+    assert exit_info.value.code == 0
+    assert "Usage: epi" in capsys.readouterr().out
+
+
+def test_main_uses_sys_argv_when_not_provided(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["epi", "--help"])
+
+    with pytest.raises(SystemExit) as exit_info:
+        main()
+
+    assert exit_info.value.code == 0
+    assert "Usage: epi" in capsys.readouterr().out
+
+
 def test_group_list(monkeypatch):
     first = fake_dist(
         "first",
@@ -60,6 +96,19 @@ def test_group_list(monkeypatch):
     assert "alpha" in result.output
     assert "beta" in result.output
     assert result.output.index("alpha") < result.output.index("beta")
+
+
+def test_group_list_without_entry_points(monkeypatch):
+    monkeypatch.setattr(
+        group_module,
+        "distributions",
+        lambda: [fake_dist("empty", [])],
+    )
+
+    result = CliRunner().invoke(cli, ["group", "list"])
+
+    assert result.exit_code == 0
+    assert "Name" in result.output
 
 
 def test_group_show(monkeypatch):
@@ -89,6 +138,16 @@ def test_group_show(monkeypatch):
     assert "cannot load" in result.output
 
 
+def test_group_show_without_entry_points(monkeypatch):
+    monkeypatch.setattr(group_module, "entry_points", lambda **kwargs: [])
+
+    result = CliRunner().invoke(cli, ["group", "show", "empty.group"])
+
+    assert result.exit_code == 0
+    assert "Name" in result.output
+    assert "Module" in result.output
+
+
 def test_ep_show(monkeypatch):
     dist = fake_dist("demo", [])
     entry_point = FakeEntryPoint(
@@ -114,6 +173,25 @@ def test_ep_show(monkeypatch):
     assert "main" in result.output
     assert "Distribution" in result.output
     assert "demo" in result.output
+
+
+def test_ep_show_without_distribution_metadata(monkeypatch):
+    entry_point = FakeEntryPoint("main", "baremodule")
+    monkeypatch.setattr(
+        ep_module,
+        "entry_points",
+        lambda **kwargs: [entry_point],
+    )
+
+    result = CliRunner().invoke(
+        cli,
+        ["ep", "show", "demo.group", "main"],
+    )
+
+    assert result.exit_code == 0
+    assert "baremodule" in result.output
+    assert "Distribution  unknown" in result.output
+    assert "Path          unknown" in result.output
 
 
 def test_ep_show_with_distribution(monkeypatch):

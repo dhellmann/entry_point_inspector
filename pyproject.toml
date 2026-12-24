@@ -27,6 +27,7 @@ dev = [
     "check-python-versions",
     "pre-commit",
     "pytest",
+    "pytest-cov",
     "ruff",
     "twine",
 ]
@@ -39,3 +40,6 @@ epi = "entry_point_inspector.app:main"
 
 [tool.hatch.version]
 source = "vcs"
+
+[tool.pytest.ini_options]
+addopts = "--cov=entry_point_inspector --cov-report=term-missing"
