@@ -5,11 +5,7 @@ queue_rules:
       - check-success=lint
       - check-success=package
 
-pull_request_rules:
-  - name: Queue dhellmann pull requests when CI passes
-    conditions:
-      - author=dhellmann
-      - -draft
-    actions:
-      queue:
-        name: default
+merge_protections_settings:
+  auto_merge_conditions:
+    - author = dhellmann
+    - -draft
