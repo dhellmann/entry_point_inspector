@@ -1,14 +1,15 @@
-# This workflows will upload a Python Package using Twine when a release is created
-# For more information see: https://help.github.com/en/actions/language-and-framework-guides/using-python-with-github-actions#publishing-to-package-registries
+# Build Python distributions on push and publish tagged releases to PyPI.
 
 name: Upload Python Package
 
-on:
-  - push
+on: push
+
+permissions:
+  contents: read
 
 jobs:
-  build-n-publish:
-    name: Build and publish Python distributions to PyPI and TestPyPI
+  build:
+    name: Build Python distributions
     if: ${{ github.repository_owner == 'dhellmann' }}
 
     runs-on: ubuntu-latest
@@ -28,8 +29,28 @@ jobs:
     - name: Build sdist and wheel
       run: |
         python -m build
-    - name: Publish distribution to PyPI
-      if: startsWith(github.ref, 'refs/tags')
-      uses: pypa/gh-action-pypi-publish@master
+    - name: Store distributions
+      uses: actions/upload-artifact@v4
       with:
-        password: ${{ secrets.pypi_password }}
+        name: python-package-distributions
+        path: dist/
+
+  publish:
+    name: Publish Python distributions to PyPI
+    needs: build
+    if: ${{ startsWith(github.ref, 'refs/tags') && github.repository_owner == 'dhellmann' }}
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    environment:
+      name: pypi
+      url: https://pypi.org/p/entry_point_inspector
+
+    steps:
+    - name: Retrieve distributions
+      uses: actions/download-artifact@v4
+      with:
+        name: python-package-distributions
+        path: dist/
+    - name: Publish distribution to PyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
