@@ -1,7 +1,6 @@
 import logging
 import sys
 import traceback
-
 from importlib.metadata import distributions, entry_points
 
 from cliff import show

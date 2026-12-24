@@ -9,5 +9,7 @@ To prepare a release:
 
 ## Running project commands
 
-Use `uv` to run Python project commands. For example, run tests with
-`uv run pytest` and update the dependency lockfile with `uv lock`.
+Use `uv` to run Python project commands. Install the development dependencies
+with `uv sync --extra dev`, then run checks with `uv run --locked ruff check
+entry_point_inspector`, `uv run --locked pytest entry_point_inspector`, and
+`uv build`. Update `uv.lock` with `uv lock` when dependencies change.

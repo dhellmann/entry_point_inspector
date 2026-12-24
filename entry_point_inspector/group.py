@@ -1,5 +1,4 @@
 import logging
-
 from importlib.metadata import distributions, entry_points
 
 from cliff import lister

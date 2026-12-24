@@ -19,18 +19,26 @@ repos:
 
   - repo: local
     hooks:
-      - id: hatch-lint
-        name: Hatch lint
-        entry: hatch
-        args: [run, test:lint]
+      - id: uv-lint
+        name: uv lint
+        entry: uv
+        args: [run, --extra, dev, --locked, ruff, check, entry_point_inspector]
         language: system
         pass_filenames: false
         types: [python]
 
-      - id: hatch-pkglint
-        name: Hatch package lint
-        entry: hatch
-        args: [run, test:pkglint]
+      - id: uv-format
+        name: uv format
+        entry: uv
+        args: [run, --extra, dev, --locked, ruff, format, --check, entry_point_inspector]
+        language: system
+        pass_filenames: false
+        types: [python]
+
+      - id: uv-package-lint
+        name: uv package lint
+        entry: sh
+        args: [scripts/check-package.sh]
         language: system
         pass_filenames: false
         files: ^(pyproject\.toml|entry_point_inspector/.*)$

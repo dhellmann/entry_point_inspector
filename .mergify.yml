@@ -2,8 +2,8 @@ queue_rules:
   - name: default
     merge_method: merge
     merge_conditions:
-      - check-success=build (test:lint)
-      - check-success=build (test:pkglint)
+      - check-success=lint
+      - check-success=package
 
 pull_request_rules:
   - name: Queue dhellmann pull requests when CI passes

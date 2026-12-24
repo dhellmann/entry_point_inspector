@@ -1,6 +1,5 @@
 import logging
 import sys
-
 from importlib.metadata import version
 
 from cliff import app, commandmanager
