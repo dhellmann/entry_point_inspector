@@ -9,16 +9,15 @@ description = "Tool for looking at the entry point plugins on a system"
 readme = "README.rst"
 authors = [{ name = "Doug Hellmann", email = "doug@doughellmann.com" }]
 license = { text = "ASL 2.0" }
-requires-python = ">=3.11"
-dependencies = ["cliff", "setuptools"]
+requires-python = ">=3.14"
+dependencies = ["click", "setuptools"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Intended Audience :: Developers",
     "Environment :: Console",
 ]
@@ -37,11 +36,6 @@ Homepage = "https://github.com/dhellmann/entry_point_inspector"
 
 [project.scripts]
 epi = "entry_point_inspector.app:main"
-
-[project.entry-points."epi.commands"]
-group_list = "entry_point_inspector.group:GroupList"
-group_show = "entry_point_inspector.group:GroupShow"
-ep_show = "entry_point_inspector.ep:EntryPointShow"
 
 [tool.hatch.version]
 source = "vcs"

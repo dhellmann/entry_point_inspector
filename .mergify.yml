@@ -4,6 +4,8 @@ queue_rules:
     merge_conditions:
       - check-success=lint
       - check-success=package
+      - check-success=test (3.14)
+      - check-success=test (3.15)
 
 merge_protections_settings:
   auto_merge_conditions:
