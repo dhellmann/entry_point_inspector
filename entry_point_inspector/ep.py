@@ -2,9 +2,9 @@ import logging
 import sys
 import traceback
 
-from cliff import show
-
 from importlib.metadata import distributions, entry_points
+
+from cliff import show
 
 LOG = logging.getLogger(__name__)
 
@@ -13,7 +13,7 @@ class EntryPointShow(show.ShowOne):
     """Shows the details for a single entry point."""
 
     def get_parser(self, prog_name):
-        p = super(EntryPointShow, self).get_parser(prog_name)
+        p = super().get_parser(prog_name)
         p.add_argument(
             "group",
             help="the name of the group to show",
@@ -52,8 +52,8 @@ class EntryPointShow(show.ShowOne):
                         break
             if not ep:
                 raise ValueError(
-                    "Could not find %r in %r from distribution %r"
-                    % (parsed_args.name, parsed_args.group, parsed_args.distribution)
+                    f"Could not find {parsed_args.name!r} in {parsed_args.group!r} "
+                    f"from distribution {parsed_args.distribution!r}"
                 )
         else:
             LOG.debug(
@@ -66,15 +66,11 @@ class EntryPointShow(show.ShowOne):
                 ep = next(iter(eps))
             except StopIteration:
                 raise ValueError(
-                    "Could not find %r in %r"
-                    % (
-                        parsed_args.name,
-                        parsed_args.group,
-                    )
+                    f"Could not find {parsed_args.name!r} in {parsed_args.group!r}"
                 )
         try:
             ep.load()
-        except Exception:
+        except Exception:  # noqa: BLE001
             tb = traceback.format_exception(*sys.exc_info())
         else:
             tb = ""
