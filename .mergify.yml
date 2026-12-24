@@ -7,6 +7,16 @@ queue_rules:
       - check-success=test (3.14)
       - check-success=test (3.15)
 
+merge_protections:
+  - name: Require CI for auto-queue
+    if:
+      - base = master
+    success_conditions:
+      - check-success = lint
+      - check-success = package
+      - check-success = test (3.14)
+      - check-success = test (3.15)
+
 merge_protections_settings:
   auto_merge_conditions:
     - author = dhellmann
