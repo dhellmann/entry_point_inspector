@@ -10,7 +10,7 @@ readme = "README.rst"
 authors = [{ name = "Doug Hellmann", email = "doug@doughellmann.com" }]
 license = { text = "ASL 2.0" }
 requires-python = ">=3.14"
-dependencies = ["click", "setuptools"]
+dependencies = ["click"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "License :: OSI Approved :: Apache Software License",
