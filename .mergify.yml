@@ -1,0 +1,10 @@
+pull_request_rules:
+  - name: Automatically merge dhellmann pull requests when CI passes
+    conditions:
+      - author=dhellmann
+      - -draft
+      - check-success=build (test:lint)
+      - check-success=build (test:pkglint)
+    actions:
+      merge:
+        method: merge
